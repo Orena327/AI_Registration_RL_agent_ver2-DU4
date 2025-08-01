@@ -1,0 +1,120 @@
+{
+  "site": {
+    "name": "Můj testovací virtuální self.state eshop",
+    "url": "https://muj-selfstate-shop/registrace/",
+    "cookies_selector": "#cookiescript_accept",
+    "submit_selector": "#frmRegisterForm-save",
+    "fields": {
+      "email": {
+        "label": "E-mail *",
+        "selector": "#frmRegisterForm-email",
+        "type": "text"
+      },
+      "password": {
+        "label": "Heslo *",
+        "selector": "#frmRegisterForm-password",
+        "type": "password",
+        "required": true,
+        "validation": {
+          "format": "email",          
+          "min_length": 6,
+          "max_length": 20
+        }
+      },
+      "password_confirm": {
+        "label": "Potvrzení hesla *",
+        "selector": "#frmRegisterForm-password2",
+        "type": "password",
+        "required": true,
+        "validation": {
+          "matches": "password"
+        }
+      },
+      "first_name": {
+        "label": "Jméno *",
+        "selector": "#frmRegisterForm-firstname",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "min_length": 2,
+          "max_length": 20
+        }
+      },
+      "last_name": {
+        "label": "Příjmení *",
+        "selector": "#frmRegisterForm-lastname",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "min_length": 2,
+          "max_length": 20
+        }
+      },
+      "phone": {
+        "label": "Telefon *",
+        "selector": "#frmRegisterForm-phone",
+        "type": "text",
+        "required": true,
+        "validation": {
+          "format": "phone"
+        }
+      },
+      "gdpr": {
+        "label": "Souhlas se zpracováním osobních údajů *",
+        "selector": "#frmRegisterForm-personalData",
+        "type": "checkbox",
+        "required": true
+      
+      }
+    }
+  },
+  "form": {
+    "expected_fields": 10
+  },
+  "agent": {
+    "actions": [
+      "click_cookies",
+      "scroll",
+      "fill_email",
+      "fill_password",
+      "fill_password_confirm",
+      "fill_first_name",
+      "fill_last_name",
+      "fill_phone",
+      "fill_gdpr",
+      "submit"
+    ],
+    "_reward_comment": "Tabulka odměn pro jednotlivé akce agenta",
+    "reward_table": {
+      "click_cookies": 5, 
+      "skip_cookies": -2,
+      "scroll_success": 3,
+      "scroll_fail": -1,
+      "fill_correct_field": 1,
+      "fill_wrong_field": -5,
+      "submit_with_validation_messages": 2,
+      "submit_without_fields": 1,
+      "detect_missing_field": 4,
+      "detect_missing_validation": -4,
+      "submit_success_valid": 6,
+      "submit_success_invalid": -6
+    },
+        "_reward_notes": {
+      "click_cookies": "✅ Kliknutí na cookies lištu – žádoucí",
+      "skip_cookies": "❌ Přeskočení cookies – penalizace",
+      "scroll_success": "✅ Úspěšné scrollování k poli – odměna",
+      "scroll_fail": "❌ Neúspěšné scrollování – penalizace",
+      "fill_correct_field": "✅ Vyplněno správné pole – malá odměna",
+      "fill_wrong_field": "❌ Nesmyslné nebo chybné vyplnění – penalizace",
+      "submit_with_validation_messages": "⚠️ Odeslání s chybami – např. chybí pole",
+      "submit_without_fields": "🛑 Odesláno bez polí – testovací chování",
+      "detect_missing_field": "✅ Agent správně zjistil, že nějaké povinné pole chybí – odměna",
+      "detect_missing_validation": "❌ Agent zjistil, že se nezobrazila žádná validační hláška, i když chybělo povinné pole – chyba systému",
+      "submit_success_valid": "✅ Agent úspěšně dokončil validní registraci – velká odměna",
+      "submit_success_invalid": "❌ Agent dokončil registraci i přesto, že chyběla povinná pole – chyba systému"
+
+    },
+    
+    "max_steps": 5
+  }
+}
